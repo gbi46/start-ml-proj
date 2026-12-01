@@ -27,6 +27,7 @@ Choose an action by passing its mode to `run.sh`:
 ```bash
 bash run.sh --describe
 bash run.sh --split
+bash run.sh --evaluate
 ```
 
 `--describe` prints the data exploration report. `--split` creates `data/splits/train.csv` and `data/splits/test.csv` with an 80/20 split and fixed random seed. You can adjust the split and output location:
@@ -49,8 +50,7 @@ Both models are evaluated on the same held-out test set using **mean absolute er
 After creating the split with `bash run.sh --split`, run the comparison from the project root:
 
 ```bash
-source .venv/bin/activate
-python evaluate.py
+bash run.sh --evaluate
 ```
 
 The script reports each model's MAE on `data/splits/test.csv`. The test set should only be used for this final comparison, after model choices are made using training data.
